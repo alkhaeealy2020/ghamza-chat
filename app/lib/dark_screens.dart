@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'main.dart';
+import 'room_screen.dart';
 
 /// Dark premium screens matching the approved references:
 /// 04 home, 03 rooms discovery, 01 profile. Data is placeholder until
@@ -428,7 +429,7 @@ class RoomsScreen extends StatelessWidget {
                       FilledButton(
                         onPressed: () => Navigator.of(context).push(
                           MaterialPageRoute(
-                              builder: (_) => const VoiceRoomPage()),
+                              builder: (_) => const VoiceRoomScreen()),
                         ),
                         style: FilledButton.styleFrom(
                             backgroundColor: _neon,
