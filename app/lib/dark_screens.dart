@@ -98,8 +98,6 @@ class GoldButton extends StatelessWidget {
             foregroundColor: const Color(0xFF3A2400),
             shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(28)),
-            textStyle:
-                const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
           ),
           child: Text(label),
         ),
