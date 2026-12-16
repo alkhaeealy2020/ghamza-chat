@@ -2,6 +2,7 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'auth_screens.dart';
 
 /// GHAMZA CHAT | غمزه شات
 /// Phase 1 foundation: premium purple identity, Arabic RTL first,
@@ -45,7 +46,7 @@ class GhamzaApp extends StatelessWidget {
         textTheme: GoogleFonts.ibmPlexSansArabicTextTheme(base.textTheme)
             .apply(bodyColor: Colors.white, displayColor: Colors.white),
       ),
-      home: const GhamzaShell(),
+      home: const WelcomeScreen(),
     );
   }
 }
