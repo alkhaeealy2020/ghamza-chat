@@ -45,7 +45,16 @@ class ReferenceHomeScreen extends StatelessWidget {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Image.asset('assets/logo.png', width: 74, height: 90, fit: BoxFit.contain),
+        Column(
+          children: [
+            Image.asset('assets/logo_g.png',
+                width: 72, height: 52, fit: BoxFit.contain),
+            const Text('غمزه',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.w900, height: 1.1)),
+            const Text('G H A M Z A',
+                style: TextStyle(fontSize: 9, letterSpacing: 2, color: _lavender)),
+          ],
+        ),
         const SizedBox(width: 10),
         Expanded(
           child: Padding(
@@ -159,12 +168,44 @@ class ReferenceHomeScreen extends StatelessWidget {
   }
 
   Widget _banner() {
-    return ClipRRect(
-      borderRadius: BorderRadius.circular(24),
+    // Fully programmatic banner: gradient + glow container, crown asset
+    // only, real editable texts and a real button.
+    return Container(
+      height: 140,
+      decoration: BoxDecoration(
+        gradient: const LinearGradient(
+          colors: [Color(0xFF4A148C), Color(0xFF2A0A5E), Color(0xFF1A0640)],
+        ),
+        borderRadius: BorderRadius.circular(24),
+        border: Border.all(color: _neon.withValues(alpha: 0.8)),
+        boxShadow: [
+          BoxShadow(color: _neon.withValues(alpha: 0.45), blurRadius: 20),
+        ],
+      ),
       child: Stack(
         children: [
-          Image.asset('assets/banner_crown.png',
-              height: 140, width: double.infinity, fit: BoxFit.fill),
+          Positioned(
+            right: 6,
+            top: 8,
+            bottom: 8,
+            child: Image.asset('assets/banner_crown_only.png',
+                width: 168, fit: BoxFit.contain),
+          ),
+          const Positioned(
+            right: 178,
+            top: 18,
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.end,
+              children: [
+                Text('أهلاً بك في غمزه',
+                    style:
+                        TextStyle(fontSize: 25, fontWeight: FontWeight.w900)),
+                SizedBox(height: 4),
+                Text('عالم من المتعة والتواصل',
+                    style: TextStyle(color: _lavender, fontSize: 15)),
+              ],
+            ),
+          ),
           Positioned(
             left: 16,
             bottom: 16,
@@ -298,7 +339,7 @@ class ReferenceHomeScreen extends StatelessWidget {
               ClipRRect(
                 borderRadius:
                     const BorderRadius.vertical(top: Radius.circular(24)),
-                child: Image.asset('assets/post_sunset.png',
+                child: Image.asset('assets/post_sunset_clean.png',
                     height: 170, width: double.infinity, fit: BoxFit.cover),
               ),
               const Positioned(
@@ -316,6 +357,9 @@ class ReferenceHomeScreen extends StatelessWidget {
                     ]),
                     Text('منذ 15 دقيقة',
                         style: TextStyle(color: _lavender, fontSize: 12)),
+                    SizedBox(height: 10),
+                    Text('مساء الخير يا أصدقاء غمزه',
+                        style: TextStyle(fontSize: 16)),
                   ],
                 ),
               ),
