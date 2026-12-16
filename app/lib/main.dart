@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:google_fonts/google_fonts.dart';
 import 'auth_screens.dart';
+import 'dark_screens.dart';
 
 /// GHAMZA CHAT | غمزه شات
 /// Phase 1 foundation: premium purple identity, Arabic RTL first,
@@ -60,11 +61,11 @@ class GhamzaShell extends StatefulWidget {
 class _GhamzaShellState extends State<GhamzaShell> {
   int _index = 0;
   static const _pages = [
-    HomePage(),
+    HomeScreen(),
     PlaceholderPage(title: 'الألعاب', icon: Icons.sports_esports),
-    VoiceRoomPage(),
+    RoomsScreen(),
     PlaceholderPage(title: 'المجتمع', icon: Icons.people_alt),
-    PlaceholderPage(title: 'الملف الشخصي', icon: Icons.person),
+    ProfileScreen(),
   ];
 
   @override
