@@ -73,20 +73,122 @@ class _GhamzaShellState extends State<GhamzaShell> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: _GradientBackground(child: _pages[_index]),
-      bottomNavigationBar: NavigationBar(
-        selectedIndex: _index,
-        onDestinationSelected: (i) => setState(() => _index = i),
-        backgroundColor: GhamzaColors.violet,
-        indicatorColor: GhamzaColors.neonPurple.withValues(alpha: 0.35),
-        destinations: const [
-          NavigationDestination(icon: Icon(Icons.home), label: 'الرئيسية'),
-          NavigationDestination(
-              icon: Icon(Icons.sports_esports), label: 'الألعاب'),
-          NavigationDestination(icon: Icon(Icons.mic), label: 'الغرف'),
-          NavigationDestination(
-              icon: Icon(Icons.people_alt), label: 'المجتمع'),
-          NavigationDestination(icon: Icon(Icons.person), label: 'حسابي'),
+      bottomNavigationBar: _GhamzaBottomBar(
+        index: _index,
+        onTap: (i) => setState(() => _index = i),
+      ),
+    );
+  }
+}
+
+/// Custom bottom bar matching the reference: curved dark bar with a raised,
+/// glowing circular microphone button in the centre.
+class _GhamzaBottomBar extends StatelessWidget {
+  const _GhamzaBottomBar({required this.index, required this.onTap});
+  final int index;
+  final ValueChanged<int> onTap;
+
+  @override
+  Widget build(BuildContext context) {
+    final items = <(IconData, String)>[
+      (Icons.home, 'الرئيسية'),
+      (Icons.sports_esports, 'الألعاب'),
+      (Icons.mic, 'الغرف'),
+      (Icons.people_alt, 'المجتمع'),
+      (Icons.person, 'الملف الشخصي'),
+    ];
+    return Container(
+      decoration: BoxDecoration(
+        color: const Color(0xFF1E0F3D),
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        border: Border(
+          top: BorderSide(
+              color: GhamzaColors.neonPurple.withValues(alpha: 0.65), width: 1.4),
+        ),
+        boxShadow: [
+          BoxShadow(
+            color: GhamzaColors.neonPurple.withValues(alpha: 0.35),
+            blurRadius: 24,
+            offset: const Offset(0, -6),
+          ),
         ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: SizedBox(
+          height: 78,
+          child: Row(
+            children: [
+              for (var i = 0; i < items.length; i++)
+                Expanded(
+                  child: i == 2
+                      ? Center(
+                          child: Transform.translate(
+                            offset: const Offset(0, -18),
+                            child: GestureDetector(
+                              onTap: () => onTap(i),
+                              child: Container(
+                                width: 66,
+                                height: 66,
+                                decoration: BoxDecoration(
+                                  shape: BoxShape.circle,
+                                  gradient: const LinearGradient(
+                                    colors: [
+                                      Color(0xFFB388FF),
+                                      Color(0xFF7B2FF7)
+                                    ],
+                                  ),
+                                  border: Border.all(
+                                      color: GhamzaColors.lavender, width: 2),
+                                  boxShadow: [
+                                    BoxShadow(
+                                      color: GhamzaColors.neonPurple
+                                          .withValues(alpha: 0.85),
+                                      blurRadius: 22,
+                                      spreadRadius: 2,
+                                    ),
+                                  ],
+                                ),
+                                child: const Icon(Icons.mic,
+                                    color: Colors.white, size: 32),
+                              ),
+                            ),
+                          ),
+                        )
+                      : InkWell(
+                          onTap: () => onTap(i),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Icon(
+                                items[i].$1,
+                                size: 27,
+                                color: index == i
+                                    ? Colors.white
+                                    : GhamzaColors.lavender
+                                        .withValues(alpha: 0.75),
+                              ),
+                              const SizedBox(height: 3),
+                              Text(
+                                items[i].$2,
+                                style: TextStyle(
+                                  fontSize: 12,
+                                  fontWeight: index == i
+                                      ? FontWeight.w900
+                                      : FontWeight.w600,
+                                  color: index == i
+                                      ? Colors.white
+                                      : GhamzaColors.lavender
+                                          .withValues(alpha: 0.75),
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                ),
+            ],
+          ),
+        ),
       ),
     );
   }

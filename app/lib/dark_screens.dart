@@ -76,17 +76,33 @@ class GoldButton extends StatelessWidget {
   final String label;
   final VoidCallback? onPressed;
   @override
-  Widget build(BuildContext context) => FilledButton(
-        onPressed: onPressed ?? () {},
-        style: FilledButton.styleFrom(
-          backgroundColor: _gold,
-          foregroundColor: const Color(0xFF3A2400),
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(28)),
-          textStyle:
-              const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
+  Widget build(BuildContext context) => DecoratedBox(
+        decoration: BoxDecoration(
+          gradient: const LinearGradient(
+            colors: [Color(0xFFFFE3A3), Color(0xFFF2C572), Color(0xFFD99A2B)],
+          ),
+          borderRadius: BorderRadius.circular(28),
+          boxShadow: [
+            BoxShadow(
+              color: _gold.withValues(alpha: 0.45),
+              blurRadius: 16,
+              offset: const Offset(0, 4),
+            ),
+          ],
         ),
-        child: Text(label),
+        child: FilledButton(
+          onPressed: onPressed ?? () {},
+          style: FilledButton.styleFrom(
+            backgroundColor: Colors.transparent,
+            shadowColor: Colors.transparent,
+            foregroundColor: const Color(0xFF3A2400),
+            shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(28)),
+            textStyle:
+                const TextStyle(fontWeight: FontWeight.w900, fontSize: 16),
+          ),
+          child: Text(label),
+        ),
       );
 }
 
