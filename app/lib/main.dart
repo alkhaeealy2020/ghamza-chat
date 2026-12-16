@@ -6,6 +6,7 @@ import 'auth_screens.dart';
 import 'dark_screens.dart';
 import 'community_games.dart';
 import 'home_screen.dart';
+import 'rooms_screen.dart';
 
 /// GHAMZA CHAT | غمزه شات
 /// Phase 1 foundation: premium purple identity, Arabic RTL first,
@@ -65,7 +66,7 @@ class _GhamzaShellState extends State<GhamzaShell> {
   static const _pages = [
     ReferenceHomeScreen(),
     GamesScreen(),
-    RoomsScreen(),
+    ReferenceRoomsScreen(),
     CommunityScreen(),
     ProfileScreen(),
   ];
