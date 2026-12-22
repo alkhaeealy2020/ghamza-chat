@@ -54,8 +54,9 @@ class _RebuildLoginScreenState extends State<RebuildLoginScreen> {
                         boxShadow: const [
                           BoxShadow(color: Color(0x88a855f7), blurRadius: 36)
                         ]),
-                    child: const Icon(Icons.mic,
-                        size: 72, color: Color(0xfffbbf24)))),
+                    child: ClipOval(
+                        child: Image.asset('assets/new_logo_eye_clean.png',
+                            fit: BoxFit.cover)))),
             const SizedBox(height: 20),
             const Text('غمزة شات',
                 textAlign: TextAlign.center,
@@ -124,7 +125,8 @@ class _RebuildLoginScreenState extends State<RebuildLoginScreen> {
                                   fontSize: 18, fontWeight: FontWeight.bold))),
                       TextButton(
                           onPressed: widget.onGuest,
-                          child: const Text('المتابعة كضيف')),
+                          child: const Text('المتابعة كضيف',
+                              style: TextStyle(color: Color(0xffc084fc)))),
                     ])),
             const SizedBox(height: 24),
             const Text('أو المتابعة عبر',
